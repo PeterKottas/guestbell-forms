@@ -7,7 +7,13 @@ on:
 concurrency: release-${{ github.ref }}
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   release:
+    needs: ci
     runs-on: ubuntu-latest
     permissions:
       contents: write

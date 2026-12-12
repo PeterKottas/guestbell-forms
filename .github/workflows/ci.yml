@@ -2,8 +2,8 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [master]
+  # Pushes to master run this through release.yml, which only releases when it passes.
+  workflow_call:
 
 concurrency:
   group: ci-${{ github.ref }}
