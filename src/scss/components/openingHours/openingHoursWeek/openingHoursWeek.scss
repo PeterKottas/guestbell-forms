@@ -1,0 +1,25 @@
+@use '../../../variables' as *;
+
+.openingHoursWeek-input {
+  border: none;
+  position: relative;
+  .label__checkbox {
+    display: inline-block !important;
+    border-bottom: none !important;
+    margin: 0 0 0 0.5rem !important;
+    width: initial !important;
+  }
+  .label-classname.label--focused {
+    pointer-events: auto;
+    width: 100%;
+  }
+  .openingHoursWeek__is-standard-day {
+    color: $primary-color;
+    position: absolute;
+    right: 0;
+  }
+}
+
+.openingHoursWeek__standard-day {
+  background-color: $hover-color;
+}

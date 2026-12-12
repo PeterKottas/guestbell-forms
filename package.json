@@ -1,5 +1,6 @@
 {
-  "version": "3.0.144",
+  "name": "guestbell-forms",
+  "version": "3.0.143",
   "description": "React forms with validation as used in GuestBell",
   "keywords": [
     "react",
@@ -10,122 +11,122 @@
     "input validation",
     "react input"
   ],
-  "main": "build/index.js",
-  "style": "build/dist/guestbell-forms.min.css",
-  "dependencies": {
-    "classnames": "^2.2.6",
-    "lodash.debounce": "^4.0.8"
-  },
-  "devDependencies": {
-    "@babel/cli": "7.21.5",
-    "@babel/core": "7.21.8",
-    "@babel/plugin-proposal-class-properties": "7.18.6",
-    "@babel/plugin-proposal-class-static-block": "^7.21.0",
-    "@babel/plugin-proposal-optional-chaining": "7.21.0",
-    "@babel/preset-env": "7.21.5",
-    "@babel/preset-react": "7.18.6",
-    "@babel/preset-typescript": "7.21.5",
-    "@emotion/react": "^11.10.5",
-    "@emotion/styled": "^11.10.5",
-    "@mui/icons-material": "^5.11.0",
-    "@mui/material": "^5.11.8",
-    "@mui/styles": "^5.11.7",
-    "@storybook/addon-essentials": "7.0.18",
-    "@storybook/addon-interactions": "7.0.18",
-    "@storybook/addon-links": "7.0.18",
-    "@storybook/blocks": "7.0.18",
-    "@storybook/react": "7.0.18",
-    "@storybook/react-webpack5": "7.0.18",
-    "@storybook/testing-library": "0.0.14-next.2",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@tippy.js/react": "3.1.1",
-    "@types/babel__core": "^7.20.0",
-    "@types/lodash.debounce": "^4.0.6",
-    "@types/react": "^18.0.4",
-    "@types/react-dom": "^18.0.0",
-    "@types/react-datepicker": "^4.11.2",
-    "@types/react-onclickoutside": "6.7.3",
-    "@vitejs/plugin-react": "4.0.0",
-    "babel-loader": "^8.3.0",
-    "babel-plugin-inline-react-svg": "^1.1.0",
-    "css-loader": "^6.8.1",
-    "dayjs": "^1.11.7",
-    "eslint-plugin-storybook": "^0.6.12",
-    "jest": "^29.3.1",
-    "jest-environment-jsdom": "^29.3.1",
-    "lodash": "4.17.15",
-    "material-design-icons": "3.0.1",
-    "mini-css-extract-plugin": "2.7.6",
-    "moment": "2.29.4",
-    "node-sass": "^9.0.0",
-    "optimize-css-assets-webpack-plugin": "^6.0.1",
-    "postcss-loader": "7.3.2",
-    "prop-types": "15.8.1",
-    "react": "^18.0.0",
-    "react-cool-dimensions": "^3.0.0",
-    "react-datepicker": "4.12.0",
-    "react-device-detect": "^1.13.1",
-    "react-dom": "^18.0.0",
-    "react-ink": "6.4.0",
-    "react-onclickoutside": "6.7.1",
-    "rimraf": "^5.0.1",
-    "sass-loader": "^13.3.1",
-    "storybook": "7.0.18",
-    "style-loader": "^3.3.3",
-    "svg-react-loader": "^0.4.6",
-    "ts-jest": "^29.0.3",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.0.4",
-    "webpack": "^5.85.0",
-    "webpack-bundle-analyzer": "^4.9.0",
-    "webpack-cli": "^5.1.1"
-  },
-  "name": "guestbell-forms",
-  "scripts": {
-    "generate-d-ts": "tsc -p src/lib --declaration --emitDeclarationOnly",
-    "test": "jest",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o docs",
-    "build:clean": "rimraf build/",
-    "build:lib": "webpack --config ./webpack/webpack.config.js && webpack --config ./webpack/webpack.config.min.js",
-    "build:min": "webpack --config ./webpack/webpack.config.min.js",
-    "build": "yarn build:clean && yarn generate-d-ts && yarn transpile && yarn build:lib",
-    "transpile": "babel ./src/lib --out-dir build --source-maps --copy-files --only **/*.ts,**/*.tsx --extensions .ts,.tsx --ignore **/*.d.ts && rimraf build/declarations && rimraf build/tsconfig.json",
-    "version:patch": "npm version patch",
-    "push:git": "git push --tags origin master --quiet",
-    "commit:build": "git add . && git commit -m \"Deploy commit\" --quiet && yarn push:git || true",
-    "create:patch": "yarn version:patch && yarn push:git",
-    "deploy": "yarn build && yarn build-storybook && yarn commit:build && npm publish && yarn create:patch"
-  },
-  "typings": "build/index.d.ts",
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PeterKottas/guestbell-forms.git"
+    "url": "git+https://github.com/PeterKottas/guestbell-forms.git"
   },
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/PeterKottas/guestbell-forms/issues"
   },
-  "homepage": "https://github.com/PeterKottas/guestbell-forms",
-  "peerDependencies": {
-    "@mui/material": "5.x",
-    "@tippy.js/react": "3.x",
-    "moment": "*",
-    "react": "16.x",
-    "react-cool-dimensions": "*",
-    "react-datepicker": "*",
-    "react-device-detect": "*",
-    "react-dom": "*",
-    "react-ink": "*",
-    "react-onclickoutside": "*"
+  "homepage": "https://peterkottas.github.io/guestbell-forms/",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "*.scss",
+    "./dist/utils/dayjs.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./form": {
+      "types": "./dist/form/index.d.ts",
+      "default": "./dist/form/index.js"
+    },
+    "./validators": {
+      "types": "./dist/validators/index.d.ts",
+      "default": "./dist/validators/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./styles.css": "./dist/guestbell-forms.css",
+    "./scss": {
+      "sass": "./src/scss/index.scss",
+      "style": "./src/scss/index.scss",
+      "default": "./src/scss/index.scss"
+    },
+    "./scss/*": "./src/scss/*",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    }
   },
-  "browserslist": [
-    "last 1 version",
-    "> 1%",
-    "maintained node versions",
-    "not dead"
+  "files": [
+    "dist",
+    "src/scss",
+    "MIGRATION.md"
   ],
   "publishConfig": {
-    "registry": "https://registry.npmjs.org"
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsdown && yarn build:css && yarn check:package",
+    "build:css": "sass --no-source-map --style=compressed src/scss/index.scss dist/guestbell-forms.css",
+    "check:package": "publint --strict --pack npm && attw --pack . --profile esm-only --exclude-entrypoints styles.css scss && yarn check:node",
+    "check:node": "node --input-type=module -e \"const m = await import('guestbell-forms'); console.log(Object.keys(m).length + ' exports load in Node')\"",
+    "dev": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "changeset": "changeset",
+    "release": "yarn build && changeset publish"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.23",
+    "lodash.debounce": "^4.0.8"
+  },
+  "peerDependencies": {
+    "@mui/material": "^6.0.0 || ^7.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@eslint/js": "^10.0.1",
+    "@mui/material": "^6.3.1",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/lodash.debounce": "^4.0.9",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-storybook": "^11.0.5",
+    "globals": "^17.15.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "react": "^19",
+    "react-dom": "^19",
+    "sass": "^1.109.0",
+    "storybook": "^11.0.5",
+    "tsdown": "^0.23.10",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

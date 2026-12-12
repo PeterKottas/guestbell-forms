@@ -1,0 +1,287 @@
+@use '../../variables' as *;
+
+$border-color: $input-border-color;
+$border-color-dark: black;
+.bookingCalendar {
+  display: flex;
+  flex-direction: column;
+}
+.bookingCalendar__table {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  position: relative;
+  // To make sure height 100% works in td-s
+  height: 100%;
+  .bookingCalendar__laneContainer,
+  .bookingCalendar__laneHeaderContainer {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .bookingCalendar__laneHeaderContainer {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid $border-color;
+    border-right: 1px solid $border-color-dark;
+    box-shadow: none;
+  }
+  .bookingCalendar__laneContainer--first,
+  .bookingCalendar__laneHeaderContainer--first {
+    padding-top: 1rem;
+  }
+  .bookingCalendar__laneHeaderContainer--first {
+    border-top: 1px solid $border-color;
+  }
+  .bookingCalendar__laneContainer--last,
+  .bookingCalendar__laneHeaderContainer--last {
+    padding-bottom: 1rem;
+  }
+  .bookingCalendar__laneContainer,
+  .bookingCalendar__lanesHeaderContainer,
+  .bookingCalendar__lanesHeaderHeaderContainer,
+  .bookingCalendar__laneHeaderContainer {
+    box-shadow: 1px 0 0 0 $border-color;
+  }
+  .bookingCalendar__lanesHeaderHeaderContainer {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid $border-color-dark;
+  }
+  .bookingCalendar__laneContainer--last {
+    border-bottom: 1px solid $input-border-color;
+  }
+}
+.bookingCalendar__lane {
+  display: flex;
+  flex-direction: row;
+  z-index: 1;
+  min-height: 2rem;
+}
+.bookingCalendar__laneHeader {
+  height: 100%;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+.bookingCalendar__item {
+  position: relative;
+}
+
+.bookingCalendar__renderItem {
+  padding: 0.5rem;
+  background-color: rgba($primary-color, 0.9);
+  box-shadow:
+    0px 1px 5px 0px rgba(0, 0, 0, 0.15),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.12),
+    0px 3px 1px -2px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0.25rem;
+    display: none;
+  }
+}
+
+.bookingCalendar__renderItem--cutStart {
+  padding-left: 1rem;
+  &::before {
+    display: block;
+    left: 0;
+    background: repeating-linear-gradient(45deg, white, white 5px, transparent 5px, transparent 10px);
+    z-index: 1;
+  }
+}
+.bookingCalendar__renderItem--cutEnd {
+  padding-right: 1rem;
+  &::after {
+    display: block;
+    right: 0;
+    background: repeating-linear-gradient(-45deg, white, white 5px, transparent 5px, transparent 10px);
+    z-index: 1;
+  }
+}
+
+.bookingCalendar__grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  grid-column: 2;
+}
+
+.bookingCalendar__grid__item {
+  height: 100%;
+  width: 0.5px;
+  // transform: translateX(-50%);
+  background-color: $border-color-dark;
+  position: absolute;
+}
+
+.bookingCalendar__lanesHeader {
+  /*box-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.15),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.12), 0px 3px 1px -2px rgba(0, 0, 0, 0.08);*/
+  .bookingCalendar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 1px 0 $border-color-dark;
+    &:last-of-type {
+      box-shadow: none;
+    }
+  }
+  .bookingCalendar__renderItem {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+  }
+  .bookingCalendar__lanesHeader__renderItem__button {
+    white-space: normal;
+    height: 100%;
+    width: 100%;
+    text-align: end;
+    text-transform: none;
+    border-left: 1px solid $border-color;
+  }
+  .bookingCalendar__lanesHeader__renderItem__button__mutedText {
+    opacity: 0.8;
+  }
+  .bookingCalendar__lanesHeader__renderItem__button__mutedText--split {
+    display: flex;
+    > span:first-child {
+      margin-right: auto;
+    }
+  }
+  .bookingCalendar__item:first-of-type .bookingCalendar__lanesHeader__renderItem__button {
+    border-left: none;
+  }
+}
+
+.bookingCalendar__controls {
+  display: flex;
+  padding: 1rem 0;
+  padding-bottom: 0.5rem;
+  align-items: center;
+  .bookingCalendar__controls__monthLabel {
+    display: flex;
+    align-items: center;
+  }
+  .bookingCalendar__controls__buttonsContainer {
+    margin-left: auto;
+  }
+  .bookingCalendar__controls__zoomBookingsButton {
+    svg {
+      transform: rotate(90deg);
+    }
+  }
+  .bookingCalendar__controls__zoomLevelsButton {
+    text-transform: none;
+    white-space: pre-wrap;
+  }
+}
+
+.bookingCalendar__datePicker {
+  display: flex;
+  height: 100%;
+  .bookingCalendar__datePicker__button {
+    height: 100%;
+    width: 100%;
+    text-transform: none;
+  }
+}
+
+.bookingCalendar__timeAxis {
+  padding-top: 0.5rem;
+  width: 100%;
+  overflow: visible;
+  svg {
+    overflow: visible;
+  }
+  text {
+    // text-anchor: middle;
+  }
+}
+
+/*.bookingCalendar__timeAxis__item {
+  position: absolute;
+  display: inline-block;
+  transform: rotate(75deg);
+}*/
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.bookingCalendar__selection__container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100%;
+  grid-column: 2;
+}
+
+.bookingCalendar__selection {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px dashed white;
+  position: absolute;
+  animation-duration: 0.2s;
+  animation-name: fadeIn;
+  user-select: none;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.bookingCalendar__selection--fadeout {
+  animation-duration: 0.3s;
+  animation-name: fadeOut;
+  animation-fill-mode: forwards;
+}
+
+.bookingCalendar__nowSection {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  grid-column: 2;
+  display: flex;
+}
+
+.bookingCalendar__nowSection__now {
+  width: 1px;
+  background-color: rgba(0, 0, 0, 0.35);
+  background-image: repeating-linear-gradient(45deg, white, white 5px, transparent 5px, transparent 10px);
+}
+
+.bookingCalendar__nowSection__before {
+  background-color: rgba(0, 0, 0, 0.075);
+}
+
+.bookingCalendar__datePicker__popover {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 16px;
+  color: $input-text-color;
+}

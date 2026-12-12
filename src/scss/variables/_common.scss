@@ -1,0 +1,15 @@
+@use 'sass:color';
+@use 'colors';
+
+$input-bg-color: white !default;
+$input-divider-color: color.adjust(#000, $lightness: 97.5%) !default;
+$input-border-color: color.adjust(#000, $lightness: 93.5%) !default;
+$input-label-color: color.adjust(#000, $lightness: 60%) !default;
+$input-text-color: color.adjust(#000, $lightness: 33.5%) !default;
+$input-text-color--white: white !default;
+$link-color: colors.$primary-color !default;
+$hover-color: rgba(black, 0.01) !default;
+$input-validation-color: #ff5d5d !default;
+$input-validation-fontsize: 12px !default;
+$input-validation-error-bar-color: #ff5d5d !default;
+$input-validation-error-border-color: #ffbbbb !default;

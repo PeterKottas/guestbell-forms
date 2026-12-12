@@ -1,136 +1,163 @@
 # GuestBell forms
 
-Beautiful, lightweight react forms and form elements. Includes zero setup validation. Entirely written in typescript therefore typings are always valid and up to date.
+React form controls with validation that needs no wiring: every field inside a `<Form>` registers itself, and submit
+buttons enable and disable themselves as the form becomes valid or invalid. Written in TypeScript, built on hooks.
 
-## Demo
+[Storybook](https://peterkottas.github.io/guestbell-forms/) shows every component.
 
-Check out [demo](https://peterkottas.github.io/guestbell-forms)
-
-or
-
-Clone this repo and
-
-```
-npm install
-npm start
-```
-
-## Important note
-
-This library is actively used in our startup called GuestBell. This is therefore production code which will be maintained an improved on regular basis. All help is much appreciated!
-The reason why we created is most simmilar libraries out there utilize either jQuery or some other huge libraries. This is a litweight solution which will guarantee your website speed and small size.
+Upgrading from v3? Read [MIGRATION.md](./MIGRATION.md).
 
 ## Installation
 
-Using npm:
-
 ```
-npm install guestbell-forms --save
+npm install guestbell-forms @mui/material @emotion/react @emotion/styled
 ```
 
-## Quick start
-
-Just import your components like this
-
-```
-import { Form, Text, Select, Submit, DynamicSubmit, IBaseValidator, Checkbox, Radio, RadioContainer } from 'guestbell-forms';
-```
-
-And use them in your react elements.
+React 18 or 19 and MUI 6 or 7 are peer dependencies; MUI provides the tooltips, popovers and media queries. The package
+is ESM only.
 
 ## Usage
 
-Check out this simple example:
+```tsx
+import { Form, Submit, Text, Select, type IBaseValidator } from 'guestbell-forms';
+import 'guestbell-forms/styles.css';
 
-```
-<Form className="container">
-	<div className="row">
-		<div className="col-lg-6">
-			<Text
-				required={true}
-				label="Username"
-				value={this.state.name}
-				onChange={this.handleNameChange} />
-		</div>
-		<div className="col-lg-6">
-			<Select
-				required={true}
-				label={'Gender'}
-				values={[{ value: 'M', label: 'Male' }, { value: 'F', label: 'Female' }]}
-				onChange={this.handleGenderChange}
-				value={this.state.gender} />
-		</div>
-	</div>
-	<div className="row">
-		<div className="col-lg-6">
-			<TextInput
-				validators={["email"]}
-				required={true}
-				label="Email"
-				value={this.state.email}
-				onChange={this.handleEmailChange} />
-		</div>
-		<div className="col-lg-6">
-			<Text
-				customValidators={[AgeValidator.instance]}
-				label="Age (optional)"
-				value={this.state.age}
-				onChange={this.handleAgeChange} />
-		</div>
-	</div>
-	<div className="row justify-content-center align-items-center">
-		<Submit
-			className="btn btn-primary btn-lg"
-			onClick={this.submitForm}>
-				Submit
-		</Submit>
-	</div>
-</Form>
-```
+const ageValidator: IBaseValidator = {
+  Validate(value, _isRequired, addError) {
+    const age = Number(value);
+    if (Number.isNaN(age)) {
+      addError('Invalid age');
+      return false;
+    }
+    if (age < 0 || age > 122) {
+      addError('Really?');
+      return false;
+    }
+    return true;
+  },
+};
 
-1. Notice there's no passing props around, yet the form validates perfectly and the submit button is enabled/disabled through magic or react :)
-2. See how we support built-in validators (validators={["email"]}) and even custom validators (customValidators={[AgeValidator.instance]})
-3. Custom validators are easy to work with, take a look at this AgeValidator
+export function SignUp() {
+  const [name, setName] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [gender, setGender] = React.useState('');
+  const [age, setAge] = React.useState('');
 
-```
-class AgeValidator implements IBaseValidator {
-	public static instance = new AgeValidator();
-	public Validate(value: string, isRequired: boolean, addError: (error: string) => void): boolean {
-		let number = Number(value);
-		if (!isNaN(number)) {
-			if (number < 0) {
-				addError('Not born yet?');
-				return false;
-			}
-			if (number > 122) {
-				addError('Older than Jeanne Calment? C\'mon');
-				return false;
-			}
-			return true;
-		}
-		else {
-			addError('Invalid age');
-		}
-		return false;
-	}
+  return (
+    <Form onSubmit={save}>
+      <Text required label="Username" value={name} onValueChange={setName} />
+      <Text required validators={['email']} label="Email" value={email} onValueChange={setEmail} />
+      <Select
+        required
+        label="Gender"
+        values={[
+          { value: 'M', label: 'Male' },
+          { value: 'F', label: 'Female' },
+        ]}
+        value={gender}
+        onValueChange={setGender}
+      />
+      <Text customValidators={[ageValidator]} label="Age (optional)" value={age} onValueChange={setAge} />
+      <Submit onClick={save}>Sign up</Submit>
+    </Form>
+  );
 }
 ```
 
-Just a class with one method. We provide the static instance for simplicity.
+- Value callbacks receive the value first and whether it is valid: `onValueChange(value, isValid)`. `onChange` is the
+  native change event.
+- Built-in validators are `email`, `number`, `latitude`, `longitude` and `url`; custom ones implement `IBaseValidator`.
+- Refs return small handles, for example `TextHandle` has `touch()`, `focus()`, `scrollTo()` and the `input` element.
 
-4. All inputs work like typical react inputs. It's recommended to bind them with the value and the change handler.
+### Imports
+
+Import from the root, or from a component's own entry point to load only that component:
+
+```ts
+import { Text } from 'guestbell-forms';
+import { Text } from 'guestbell-forms/text';
+import { Form, useFormField } from 'guestbell-forms/form';
+import { EmailValidator } from 'guestbell-forms/validators';
+import { ThemeProvider } from 'guestbell-forms/theme';
+```
+
+### Defaults and translations
+
+Defaults for any component, including its translations, come from `ThemeProvider`. Props passed to a component win:
+
+```tsx
+import { ThemeProvider } from 'guestbell-forms';
+
+<ThemeProvider
+  theme={{
+    overrides: {
+      button: { props: { circular: true, noRipples: true } },
+      text: { props: { translations: { required: 'Povinné pole' } } },
+    },
+  }}
+>
+  <App />
+</ThemeProvider>;
+```
+
+### Styles
+
+Either import the compiled CSS once:
+
+```ts
+import 'guestbell-forms/styles.css';
+```
+
+or compile the Sass sources with your own variables:
+
+```scss
+@use 'guestbell-forms/scss' with (
+  $primary-color: #4a90e2,
+  $error-color: #c62828
+);
+```
+
+The variables are listed in [src/scss/README.md](./src/scss/README.md).
+
+### Custom fields
+
+`useFormField` registers any control with the surrounding form:
+
+```tsx
+import { useFormField } from 'guestbell-forms/form';
+
+function Rating({ value, onValueChange, required }: RatingProps) {
+  const validation = { isValid: !required || value > 0, errors: required && !value ? ['Pick a rating'] : [] };
+  const { containerRef, handleFocus, handleBlur, shownErrors } = useFormField({ validation, name: 'Rating' });
+  // ...
+}
+```
+
+## Development
+
+```
+yarn install
+yarn dev          # Storybook on http://localhost:6006
+yarn test         # Vitest
+yarn lint
+yarn typecheck
+yarn build        # dist/ plus publint and attw checks
+```
+
+Every change to the published package needs a changeset (`yarn changeset`). Merging to `master` opens or updates a
+"Version Packages" pull request; merging that one publishes to npm with provenance and creates the GitHub release.
+Storybook deploys to GitHub Pages on every push to `master`.
+
+One-time repository setup:
+
+- On npmjs.com, add this repository's `release.yml` workflow as a trusted publisher for `guestbell-forms`. No npm token
+  is stored in GitHub.
+- In Settings, Pages, set the source to "GitHub Actions".
+- In Settings, Actions, General, allow GitHub Actions to create pull requests.
 
 ## Created and sponsored by
 
 - [GuestBell](https://guestbell.com/) - Customer centric online POS for Hotels and short terms stays.
-
-## Contributing
-
-1. Fork it!
-2. Create your feature branch: `git checkout -b my-new-feature`
-3. Commit your changes: `git commit -am 'Add some feature'`
-4. Push to the branch: `git push origin my-new-feature`
-5. Submit a pull request :D
 
 ## License
 

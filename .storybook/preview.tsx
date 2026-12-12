@@ -1,19 +1,22 @@
 import React from 'react';
-import type { Preview } from '@storybook/react';
+import { definePreview } from '@storybook/react-vite';
+import addonDocs from '@storybook/addon-docs';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import { theme } from './theme';
-import '../src/lib/scss/index.scss';
+import '../src/scss/index.scss';
 import './main.scss';
-export const withMuiTheme = (Story) => (
+
+const withMuiTheme = (Story: React.ComponentType) => (
   <ThemeProvider theme={theme}>
     <CssBaseline />
     <Story />
   </ThemeProvider>
 );
 
-const preview: Preview = {
+const preview = definePreview({
+  addons: [addonDocs()],
+  decorators: [withMuiTheme],
   parameters: {
-    actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -21,8 +24,6 @@ const preview: Preview = {
       },
     },
   },
-};
-
-export const decorators = [withMuiTheme];
+});
 
 export default preview;

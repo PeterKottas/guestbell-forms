@@ -1,24 +1,23 @@
 {
   "compilerOptions": {
-    "rootDir": ".",
-    "outDir": "./dist",
-    "declarationDir": "./dist/dts",
-    "baseUrl": ".",
-    "moduleResolution": "node",
-    "target": "es2016",
-    "module": "es6",
-    "jsx": "react",
-    "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
-    "sourceMap": true,
-    "skipLibCheck": true,
-    "skipDefaultLibCheck": true,
+    "target": "es2022",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
     "noUnusedLocals": true,
-    "declaration": true,
-    "lib": ["es7", "dom"],
-    "types": ["node"],
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "noEmit": true,
+    "types": ["vitest/globals"]
   },
-  "include": ["src/**/*", ".storybook/theme.ts"]
+  "include": ["src", "test", "stories", ".storybook", "*.config.ts", "scss.d.ts"],
+  "exclude": ["src/lib", "src/stories", "node_modules", "dist"]
 }
