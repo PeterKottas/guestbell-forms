@@ -1,6 +1,6 @@
 {
   "name": "guestbell-forms",
-  "version": "3.0.143",
+  "version": "4.0.0",
   "description": "React forms with validation as used in GuestBell",
   "keywords": [
     "react",
