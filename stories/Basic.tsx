@@ -189,7 +189,7 @@ const buttonShowcaseClassName = 'my-2 mr-2';
 export class Basic extends React.PureComponent<BasicProps, BasicState> {
   private form: FormHandle | undefined;
 
-  private specialDaysInputHeader: React.RefObject<InputHeaderHandle | null>;
+  private specialDaysInputHeader = React.createRef<InputHeaderHandle>();
 
   private initialState: BasicState = {
     gender: '',
@@ -242,7 +242,6 @@ export class Basic extends React.PureComponent<BasicProps, BasicState> {
     this.submitForm = this.submitForm.bind(this);
     this.dynamicSubmitSuccessForm = this.dynamicSubmitSuccessForm.bind(this);
     this.dynamicSubmitErrorForm = this.dynamicSubmitErrorForm.bind(this);
-    this.specialDaysInputHeader = React.createRef();
   }
 
   public render() {
